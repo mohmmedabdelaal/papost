@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paposta Store</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ✅ Header will be loaded from components.html -->
+    <header id="header"></header>
+
+    <!-- ✅ Main content will be loaded from content.html -->
+    <main id="main-content"></main>
+
+    <!-- ✅ Footer will be loaded from components.html -->
+    <footer id="footer"></footer>
+
+    <!-- Loader Script -->
+    <script>
+      // Load header + footer from components.html
+      fetch('components.html')
+        .then((res) => res.text())
+        .then((html) => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+
+          document.getElementById('header').innerHTML =
+            doc.getElementById('header-component').innerHTML;
+
+          document.getElementById('footer').innerHTML =
+            doc.getElementById('footer-component').innerHTML;
+        });
+
+      // Load main landing content
+      fetch('content.html')
+        .then((res) => res.text())
+        .then((html) => {
+          document.getElementById('main-content').innerHTML = html;
+        });
+    </script>
+
+    <!-- Main JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
